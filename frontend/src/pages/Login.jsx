@@ -6,17 +6,17 @@ import api from "../api/clientApi";
 import { ShoppingBag, Truck, ShieldCheck, RotateCcw } from "lucide-react";
 
 function Login() {
-  const [email,setEmail] = useState('')
-  const [password,setPassword] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const navigate = useNavigate();
-
-  const checking = async ()=>{
+  asdasd
+  const checking = async () => {
     try {
-      const {data} = await api.post('/login', {email,password}, { withCredentials: true })
-    setEmail('')
-    setPassword('')
-    toast.success(data.msg)
-    navigate("/"); 
+      const { data } = await api.post('/login', { email, password }, { withCredentials: true })
+      setEmail('')
+      setPassword('')
+      toast.success(data.msg)
+      navigate("/");
     } catch (error) {
       console.log(error);
       alert(error)
@@ -48,7 +48,7 @@ function Login() {
             <input
               id="email"
               value={email}
-              onChange={(e)=>setEmail(e.target.value)}
+              onChange={(e) => setEmail(e.target.value)}
               className="mb-4 w-full rounded-md border border-gray-400 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
               type="text"
               placeholder="name@example.com"
@@ -60,7 +60,7 @@ function Login() {
             <input
               id="password"
               value={password}
-              onChange={(e)=>setPassword(e.target.value)}
+              onChange={(e) => setPassword(e.target.value)}
               className="mb-6 w-full rounded-md border border-gray-400 px-3 py-2 text-sm focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
               type="password"
               placeholder="Enter your password"
