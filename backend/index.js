@@ -5,11 +5,15 @@ import UserRoutes from './routes/UserRoutes.js'
 import cookieParser from 'cookie-parser'
 import ProductRoutes from './routes/ProductRoutes.js'
 
-const app = express();
-connectDb();
+const app = express()
+connectDb()
 
-app.use(cors());
-app.use(express.json());
+app.use(cors({
+    origin: 'http://localhost:5173',
+    credentials: true
+}))
+app.use(cookieParser())
+app.use(express.json())
 
 app.use("/", ProductRoutes);
 app.use('/', UserRoutes)
