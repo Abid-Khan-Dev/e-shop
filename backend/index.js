@@ -2,6 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import connectDb from './config/dbConnect.js'
 import authRoutes from './routes/authRoutes.js'
+import UserRoutes from './routes/UserRoutes.js'
 import cookieParser from 'cookie-parser'
 
 const app = express()
@@ -17,6 +18,7 @@ app.use(express.json())
 // ------------------------------Routes Start-----------------
 
 app.use('/', authRoutes)
+app.use('/', UserRoutes)
 
 
 // ------------------------------Routes End-----------------
