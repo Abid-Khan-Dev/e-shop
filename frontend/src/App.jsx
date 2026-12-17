@@ -1,11 +1,13 @@
-
-import './App.css'
+import { Routes, Route, Navigate } from "react-router-dom";
+import Products from "./pages/Products";
 
 function App() {
-
   return (
-    <h1>hello</h1>
-  )
+    <Routes>
+      <Route path="/" element={<Navigate to="/products" />} />
+      <Route path="/products" element={<Products />} />
+    </Routes>
+  );
 }
 
-export default App
+export default App;
