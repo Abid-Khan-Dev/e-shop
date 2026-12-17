@@ -1,7 +1,9 @@
-import express from "express";
-import cors from "cors";
-import connectdb from "./config/dbconnect.js";
-import ProductRoutes from "./routes/ProductRoutes.js";
+import express from 'express'
+import cors from 'cors'
+import connectDb from './config/dbConnect.js'
+import authRoutes from './routes/authRoutes.js'
+import UserRoutes from './routes/UserRoutes.js'
+import cookieParser from 'cookie-parser'
 
 const app = express();
 connectdb();
@@ -11,6 +13,13 @@ app.use(express.json());
 
 app.use("/", ProductRoutes);
 
-app.listen(5000, () => {
-  console.log("Backend is running 5000");
-});
+app.use('/', authRoutes)
+app.use('/', UserRoutes)
+
+
+// ------------------------------Routes End-----------------
+
+app.listen(4000, () => {
+    console.log("Backend is running.");
+
+})
