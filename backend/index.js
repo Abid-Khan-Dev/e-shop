@@ -4,6 +4,7 @@ import connectDb from './config/dbConnect.js'
 import UserRoutes from './routes/UserRoutes.js'
 import cookieParser from 'cookie-parser'
 import ProductRoutes from './routes/ProductRoutes.js'
+import authRouts from './routes/authRoutes.js'
 
 const app = express()
 connectDb()
@@ -17,6 +18,7 @@ app.use(express.json())
 
 app.use("/", ProductRoutes);
 app.use('/', UserRoutes)
+app.use('/', authRouts)
 
 
 // ------------------------------Routes End-----------------
