@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import api from '../api/api'
+import api from '../Api/api'
 import { Navigate, Outlet } from 'react-router-dom'
 
 function ProtectedRoutes() {

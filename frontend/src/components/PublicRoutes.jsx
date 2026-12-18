@@ -1,6 +1,6 @@
 import React from "react";
 import { useEffect } from "react";
-import api from "../api/api";
+import api from "../Api/api";
 import { useState } from "react";
 import { Navigate, Outlet } from 'react-router-dom'
 
