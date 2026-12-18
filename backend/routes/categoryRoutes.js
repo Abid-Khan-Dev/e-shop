@@ -25,3 +25,5 @@ router.get("/category", async (req,res)=>{
     const {name} = req.body
     return res.status(200).json({msg:"All category is viewed successfully"})
 })
+
+export default router
