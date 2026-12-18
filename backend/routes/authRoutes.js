@@ -67,13 +67,28 @@ router.post('/login', async (req, res) => {
     }
 })
 
-router.get('/currentUser', checktoken, async (req, res) => {
-    console.log(req.user);
-    const loggedInUser = await User.findById(req.user.userId).select('-password')
-    return res.status(200).json(loggedInUser)
+// router.get('/currentUser', checktoken, async (req, res) => {
+//     console.log(req.user);
+//     const loggedInUser = await User.findById(req.user.userId).select('-password')
+//     return res.status(200).json(loggedInUser)
+// })
+
+router.get('/check',checktoken,(req,res)=>{
+    try {
+       return res.status(200).json({msg:'ok'})
+    } catch (error) {
+    return res.status(500).json({ msg: 'Try again later.' })
+    }
 })
 
-
+// logout
+router.post("/logout", (req, res) => {
+  res.clearCookie("jwtToken", {
+    httpOnly: true,
+    sameSite: "strict",
+  });
+  return res.status(200).json({ msg: "Logout Successful" });
+});
 
 
 export default router
