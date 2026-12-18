@@ -12,7 +12,7 @@ function Signup() {
         const res = await api.post('/signup', { name, email, password })
         console.log(res)
         if (res.status === 201) {
-            navigate('/login')
+            navigate('/')
         }
     }
 
