@@ -1,16 +1,18 @@
 import React, { useState } from 'react'
 import api from '../api/api'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 function Login() {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+    const navigate = useNavigate()
 
     const handleSubmit = async () => {
         try {
             const res = await api.post('/login', { email, password })
             if (res.status === 200) {
                 alert('Login Successful✅')
+                navigate('/')
             }
         } catch (error) {
             alert('Login Failed❌')

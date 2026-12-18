@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { Package, LayoutGrid, Users, Store, X, LogOut } from 'lucide-react'
+import api from '../api/api'
+import toast from "react-hot-toast";
 
 const links = [
     { to: '/product', label: 'Products', Icon: Package },
@@ -17,10 +19,17 @@ function Layout() {
     const closeSidebar = () => setShowSidebar(false)
     const navigate = useNavigate()
 
-    const handleLogout = () => {
-        localStorage.removeItem('token')
-        navigate('/login', { replace: true })
+      const logout = async () => {
+    try {
+      const { data } = await api.post("/logout");
+      localStorage.removeItem("user");
+      toast.success(data.msg);
+      navigate("/login");
+    } catch (error) {
+      console.log(error);
+      alert(error);
     }
+  };
 
     return (
         <div className="flex min-h-screen bg-slate-100">
@@ -60,7 +69,7 @@ function Layout() {
                         <p className="text-sm font-medium">Admin</p>
                         <p className="text-xs text-slate-500">Administrator</p>
                     </div>
-                    <button onClick={handleLogout} aria-label="Logout" title="Logout" className="ml-auto p-2 rounded-lg text-slate-400 hover:bg-red-500/15 hover:text-red-400 transition-colors">
+                    <button onClick={logout} aria-label="Logout" title="Logout" className="ml-auto p-2 rounded-lg text-slate-400 hover:bg-red-500/15 hover:text-red-400 transition-colors">
                         <LogOut size={18} />
                     </button>
                 </div>
