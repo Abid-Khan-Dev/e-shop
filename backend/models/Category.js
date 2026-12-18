@@ -7,6 +7,6 @@ const CategorySchema = new mongoose.Schema({
   name: String,
 });
 
-const Category = mongoose.model("Category", ProductSchema);
+const Category = mongoose.model("Category", CategorySchema);
 
 export default Category;
