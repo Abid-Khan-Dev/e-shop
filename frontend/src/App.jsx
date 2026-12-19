@@ -4,6 +4,7 @@ import Signup from "./pages/Signup";
 import Layout from "./components/Layout";
 import PublicRoutes from "./components/PublicRoutes";
 import Product from "./pages/Product";
+import Category from "./pages/Category";
 import ProtectedRoutes from "./components/ProtectedRoutes";
 
 function App() {
@@ -16,8 +17,9 @@ function App() {
 
       <Route element={<ProtectedRoutes />}>
         <Route element={<Layout />}>
-         <Route path="/" element={<Navigate to="/product" />} />
+          <Route path="/" element={<Navigate to="/product" />} />
           <Route path="/product" element={<Product />} />
+          <Route path="/category" element={<Category />} />
         </Route>
       </Route>
     </Routes>
