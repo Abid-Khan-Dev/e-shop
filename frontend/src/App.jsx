@@ -1,11 +1,12 @@
+
 import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Layout from "./components/Layout";
 import PublicRoutes from "./components/PublicRoutes";
 import Product from "./pages/Product";
-import Category from "./pages/Category";
 import ProtectedRoutes from "./components/ProtectedRoutes";
+import Categories from "./pages/Catagory";
 
 function App() {
   return (
@@ -19,7 +20,7 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Navigate to="/product" />} />
           <Route path="/product" element={<Product />} />
-          <Route path="/category" element={<Category />} />
+          <Route path="/Categories" element={<Categories />} />
         </Route>
       </Route>
     </Routes>
